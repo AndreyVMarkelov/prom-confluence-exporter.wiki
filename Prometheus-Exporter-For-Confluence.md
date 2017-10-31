@@ -8,6 +8,9 @@ Open Confluence's plug-in manager, and in the Find new add-ons section search fo
 
 After plugin is successfully installed the following link can be used to expose metrics: _<baseurl>/plugins/servlet/prometheus/metrics_
 
+Optionally you can configure secret token to allow access only by token. On _Confluence administration_ locate and click _Prometheus Exporter Settings_. In opened window specify secret token. The scrape URL will be then: _<baseurl>/plugins/servlet/prometheus/metrics?token=<secrettoken>_. See, example:
+<center><img src="conf-settings.png"/></center>
+
 **Metrics:**
 ```
 # HELP jvm_threads_current Current thread count of a JVM
@@ -118,7 +121,7 @@ jvm_gc_collection_seconds_count{gc="PS MarkSweep",} 12.0
 jvm_gc_collection_seconds_sum{gc="PS MarkSweep",} 5.41
 ```
 **Examples:**
-1. Cpu
+1. JVM Threads
 <center><img src="conf-prom-1.png"/></center>
 
 2. Memory
