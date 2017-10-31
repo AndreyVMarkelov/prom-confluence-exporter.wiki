@@ -8,8 +8,19 @@ Open Confluence's plug-in manager, and in the Find new add-ons section search fo
 
 After plugin is successfully installed the following link can be used to expose metrics: _<baseurl>/plugins/servlet/prometheus/metrics_
 
-Optionally you can configure secret token to allow access only by token. On _Confluence administration_ locate and click _Prometheus Exporter Settings_. In opened window specify secret token. The scrape URL will be then: _<baseurl>/plugins/servlet/prometheus/metrics?token=<secrettoken>_. See, example:
+The _prometheus.yml_ settings looks like:
+```
+scrape_configs:
+  - job_name: 'confluence'
+    metrics_path: /confluence/plugins/servlet/prometheus/metrics
+    scheme: http
+    static_configs:
+      - targets: ['myhost:1990']
+```
+
+Optionally you can configure secret token to allow access only by token. On _Confluence administration_ locate and click _Prometheus Exporter Settings_. In opened window specify secret token. The scrape URL will be then: _<baseurl>/plugins/servlet/prometheus/metrics?token=secrettoken_. See, example:
 <center><img src="conf-settings.png"/></center>
+
 
 **Metrics:**
 ```
