@@ -12,8 +12,8 @@ The _prometheus.yml_ settings looks like:
 ```
 scrape_configs:
   - job_name: 'confluence'
+    scheme: https #change to http if don't you have https
     metrics_path: /confluence/plugins/servlet/prometheus/metrics
-    scheme: http
     static_configs:
       - targets: ['myhost:1990']
 ```
@@ -23,14 +23,13 @@ Optionally you can configure secret token to allow access only by token. On _Con
 
 then prometheus.yml settings should looks like:
 ```
-  - job_name: 'jira_exporter'
+  - job_name: 'confluence'
     scheme: https #change to http if don't you have https
     metrics_path: '/confluence/plugins/servlet/prometheus/metrics'
     params:
-         token: ['01234567890123123123123'] # i'd reccomend use 128 symbol lenght long [A-Za-z0-9]
+         token: ['1234567890'] # i'd reccomend use 128 symbol lenght long [A-Za-z0-9]
     static_configs:
-      - targets: 
-        - some-fancy.site.ru
+      - targets: ['myhost:1990']
 ```
 
 **Metrics:**
