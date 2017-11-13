@@ -21,6 +21,17 @@ scrape_configs:
 Optionally you can configure secret token to allow access only by token. On _Confluence administration_ locate and click _Prometheus Exporter Settings_. In opened window specify secret token. The scrape URL will be then: _<baseurl>/plugins/servlet/prometheus/metrics?token=secrettoken_. See, example:
 <center><img src="conf-settings.png"/></center>
 
+then prometheus.yml settings should looks like:
+```
+  - job_name: 'jira_exporter'
+    scheme: https #change to http if don't you have https
+    metrics_path: '/jira/plugins/servlet/prometheus/metrics'
+    params:
+         token: ['01234567890123123123123'] # i'd reccomend use 128 symbol lenght long [A-Za-z0-9]
+    static_configs:
+      - targets: 
+        - some-fancy.site.ru
+```
 
 **Metrics:**
 ```
