@@ -13,7 +13,7 @@ The _prometheus.yml_ settings looks like:
 scrape_configs:
   - job_name: 'confluence'
     scheme: https #change to http if don't you have https
-    metrics_path: /confluence/plugins/servlet/prometheus/metrics
+    metrics_path: '/confluence/plugins/servlet/prometheus/metrics'
     static_configs:
       - targets: ['myhost:1990']
 ```
