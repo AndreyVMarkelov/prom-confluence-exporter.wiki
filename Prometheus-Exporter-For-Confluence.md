@@ -25,7 +25,7 @@ then prometheus.yml settings should looks like:
 ```
   - job_name: 'jira_exporter'
     scheme: https #change to http if don't you have https
-    metrics_path: '/jira/plugins/servlet/prometheus/metrics'
+    metrics_path: '/confluence/plugins/servlet/prometheus/metrics'
     params:
          token: ['01234567890123123123123'] # i'd reccomend use 128 symbol lenght long [A-Za-z0-9]
     static_configs:
