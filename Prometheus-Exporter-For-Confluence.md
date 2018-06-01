@@ -460,3 +460,5 @@ jvm_info{version="1.8.0_171-b11",vendor="Oracle Corporation",runtime="Java(TM) S
 <center><img src="conf-prom-3.png"/></center>
 
 ### [Grafana Dashboards:](#dashboards)
+
+The official Grafana Dashboard is published here.
